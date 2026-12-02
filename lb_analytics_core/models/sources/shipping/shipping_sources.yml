@@ -1,0 +1,53 @@
+version: 2
+
+sources:
+  - name: shipping
+    description: >
+      Shipping module of the LuxeBeauty OLTP system (MySQL), replicated into DuckDB
+      by the platform loader. Covers order fulfilment after dispatch: shipments
+      (one per warehouse dispatch, split shipments allowed), their contents,
+      status changes and delivery attempts, including failed deliveries and
+      return to origin (RTO).
+    schema: raw
+    config:
+      loaded_at_field: updated_at
+      freshness:
+        warn_after: {count: 1, period: day}
+        error_after: {count: 3, period: day}
+    tables:
+      - name: shipments
+        description: >
+            Parcels sent: One dispatch from one warehouse for one order, with carrier, tracking number, cash-on-delivery amount, freight cost and dates. One order can have several shipments
+        columns:
+          - name: shipment_id
+            description: Surrogate primary key of the shipment.
+            data_tests:
+              - unique
+              - not_null
+      - name: shipment_line_items
+        description: >
+            Contents of a Parcel: Which order lines and quantities went into the shipment.
+        columns:
+          - name: shipment_line_item_id
+            description: Surrogate primary key of the shipment line item.
+            data_tests:
+              - unique
+              - not_null
+      - name: shipment_status_history
+        description: >
+            Shipment status changes: Each status change recorded by the company (picking → packed → in transit → delivered or returned).
+        columns:
+          - name: shipment_status_history_id
+            description: Surrogate primary key of the shipment status history.
+            data_tests:
+              - unique
+              - not_null
+      - name: delivery_attempts
+        description: >
+            Delivery tries: Each attempt to hand over a parcel: delivered or failed, and why. Three failures send the parcel back to the warehouse; this is called return to origin (RTO).
+        columns:
+          - name: delivery_attempt_id
+            description: Surrogate primary key of the delivery attempt.
+            data_tests:
+              - unique
+              - not_null

@@ -1,0 +1,44 @@
+version: 2
+
+sources:
+  - name: returns
+    description: >
+      Returns module of the LuxeBeauty OLTP system (MySQL), replicated into DuckDB
+      by the platform loader. Covers the return process: return requests, return line items and return inspections.
+    schema: raw
+    config:
+      loaded_at_field: updated_at
+      freshness:
+        warn_after: {count: 1, period: day}
+        error_after: {count: 3, period: day}
+
+    tables:
+      - name : sales_returns
+        description: >
+          Return requests : A customer's request to return items from an order, and its progress: approved or rejected, picked up, received, inspected, closed.
+        columns:
+          - name: sales_return_id
+            description: Surrogate primary key of the sales return.
+            data_tests:
+              - unique
+              - not_null
+
+      - name: sales_return_line_items
+        description: >
+          Items being returned: Quantity requested, approved and received per item, and the return reason.
+        columns:
+          - name: sales_return_line_item_id
+            description: Surrogate primary key of the sales return line item.
+            data_tests:
+              - unique
+              - not_null
+        
+      - name: return_inspections
+        description: >
+          Checks of returned goods: 	Whether returned items go back on sale or are defective.
+        columns:
+          - name: return_inspection_id
+            description: Surrogate primary key of the return inspection.
+            data_tests:
+              - unique
+              - not_null

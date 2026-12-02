@@ -82,9 +82,3 @@ models:
         +tags: ["sales"]
       supply_chain:
         +tags: ["supply_chain"]
-        
-dispatch:
-  - macro_namespace: dbt_utils
-    search_order: ['lb_analytics_core','dbt_utils']
-  - macro_namespace: code_gen
-    search_order: ['lb_analytics_core','code_gen']

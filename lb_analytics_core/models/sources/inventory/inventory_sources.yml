@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: inventory
+    description: >
+      Inventory module of the LuxeBeauty OLTP system (MySQL), replicated into DuckDB
+      by the platform loader. Covers the inventory process: inventory transactions,
+      stock on hand and stock on order.
+    schema: raw
+    config:
+      loaded_at_field: updated_at
+      freshness:
+        warn_after: {count: 1, period: day}
+        error_after: {count: 3, period: day}
+    tables:
+      - name: inventory_transactions
+        description: >
+          Every stock movement: The stock ledger: one row per movement in or out (purchase received, sale shipped, return, transfer, adjustment…), with quantity and value. Rows are never changed; the inventory table always equals the total of these rows.
+        columns:
+          - name: inventory_transaction_id
+            description: Surrogate primary key of the inventory transaction.
+            data_tests:
+              - unique
+              - not_null

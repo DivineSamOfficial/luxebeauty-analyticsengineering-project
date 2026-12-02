@@ -1,0 +1,142 @@
+version: 2
+
+sources:
+  - name: master_data
+    description: >
+      Master data module of the LuxeBeauty OLTP system (MySQL), replicated into DuckDB
+      by the platform loader. Covers the core entities that are referenced by all
+      other modules: customers, products, warehouses, business units, sales and
+      marketing channels, and shipping carriers.
+    schema: raw
+    config:
+      freshness: NULL
+    tables:
+      - name: customers
+        description: >
+          Customers: 	Businesses that buy on credit (B2B) and individual shoppers (B2C), with segment, payment terms, credit limit and how they first found the company.
+        columns:
+          - name: customer_id
+            description: Surrogate primary key of the customer.
+            data_tests:
+              - unique
+              - not_null
+      - name: customer_addresses
+        description: >
+          Customer addresses:	Billing and delivery addresses. When an address changes, a new row is added and the old one is marked deleted, so old orders still point to the address they used.
+        columns:
+          - name: customer_address_id
+            description: Surrogate primary key of the customer's address details.
+            data_tests:
+              - unique
+              - not_null
+      - name: products
+        description: >
+          Items the company buys and sells: Each product (SKU) with its category, brand, list price (before GST), MRP, weight, shelf life and whether it can be returned.
+        columns:
+          - name: product_id
+            description: Surrogate primary key of the product.
+            data_tests:
+              - unique
+              - not_null
+      - name: product_categories
+        description: >
+          Product groups:	A category tree up to 3 levels (e.g. Fashion → Footwear → Sneakers). Also sets how many days a customer has to return an item.
+        columns:
+          - name: product_category_id
+            description: Surrogate primary key of the product category.
+            data_tests:
+              - unique
+              - not_null
+      - name: product_brands
+        description: >
+          Brands:	Fictional brands, each with a price tier (economy, mid, premium) and a flag for the company's own brand.
+        columns:
+          - name: product_brand_id
+            description: Surrogate primary key of the product brand.
+            data_tests:
+              - unique
+              - not_null
+      - name: business_units
+        description: >
+          Product divisions: One per industry chosen for the company (e.g. Beauty, Fashion). Each has its own sales and cost accounts, so profit can be seen per division.
+        columns:
+          - name: business_unit_id
+            description: Surrogate primary key of the business unit.
+            data_tests:
+              - unique
+              - not_null
+      - name: warehouses
+        description: >
+          Places that hold stock:	Distribution centres (DC, large warehouses that ship orders) and retail stores. A store is restocked from one DC.
+        columns:
+          - name: warehouse_id
+            description: Surrogate primary key of the warehouse.
+            data_tests:
+              - unique
+              - not_null
+      - name: states
+        description: >
+          Indian states and union territories: Every state with its GST state code (e.g. 29 = Karnataka) and region. Used to decide whether a sale is within one state or between states, which changes the type of GST.
+        columns:
+          - name: state_id
+            description: Surrogate primary key of the state.
+            data_tests:
+              - unique
+              - not_null
+      - name: shipping_carriers
+        description: >
+          Delivery companies:	Fictional courier and transport companies, and whether they collect cash on delivery and pick up returns.
+        columns:
+          - name: shipping_carrier_id
+            description: Surrogate primary key of the shipping carrier.
+            data_tests:
+              - unique
+              - not_null
+      - name: sales_channels
+        description: >
+          Where an order was placed: Website, mobile app, WhatsApp, phone, marketplace, retail store, field sales.
+        columns:
+          - name: sales_channel_id
+            description: Surrogate primary key of the sales channel.
+            data_tests:
+              - unique
+              - not_null
+
+      - name: marketing_channels
+        description: >
+          How the customer found us	Instagram, Google Ads, organic search, email, referral, direct, and so on.
+        columns:
+          - name: marketing_channel_id
+            description: Surrogate primary key of the marketing channel.
+            data_tests:
+              - unique
+              - not_null
+      - name: marketing_campaigns
+        description: >
+          Marketing campaigns: Campaigns such as "Diwali Sale" with dates and budget. Orders and marketing costs can be linked to a campaign.
+        columns:
+          - name: marketing_campaign_id
+            description: Surrogate primary key of the marketing campaigns.
+            data_tests:
+              - unique
+              - not_null
+      
+      - name: companies
+        description: > 
+          The company itself (one row):	The fictional business this data belongs to: legal name, registered address, PAN, base currency, and the month its financial year starts.
+        columns:
+          - name: company_id
+            description: Surrogate primary key of the company table.
+            data_tests: 
+              - unique
+              - not_null
+        
+      - name: employees
+        description: > 
+          Staff: People who create, approve and handle documents, with their department, manager, salary and approval limit. Many tables record which employee did something.
+        columns:
+          - name: employee_id
+            description: Surrogate primarky key of the employee table.
+            data_tests:
+              - unique
+              - not_null

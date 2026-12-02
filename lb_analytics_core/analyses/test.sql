@@ -1,0 +1,1 @@
+{{codegen.generate_source(schema_name = 'raw', name = 'master_data', table_names=['customers', 'customer_addresses','products','product_categories','product_brands','business_units','warehouses','states','shipping_carriers','sales_channels','marketing_channels','marketing_campaigns'], include_descriptions = true)}}

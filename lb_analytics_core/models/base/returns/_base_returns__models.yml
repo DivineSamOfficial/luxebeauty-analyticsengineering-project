@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: base_returns__sales_returns
+    description: "Base model for sales returns: One row per return request, a customer's request to return items from an order, and its progress: approved or rejected, picked up, received, inspected, closed. Cleaned, typed mirror of raw.sales_returns."
+    columns:
+      - name: sales_return_id
+        description: "Surrogate primary key of the sales return table."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: base_returns__sales_return_line_items
+    description: "Base model for sales return line items: One row per item being returned, with the quantity requested, approved and received, and the return reason. Cleaned, typed mirror of raw.sales_return_line_items."
+    columns:
+      - name: sales_return_line_item_id
+        description: "Surrogate primary key of the sales return line item table."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: base_returns__return_inspections
+    description: "Base model for return inspections: One row per check of returned goods, recording whether the items go back on sale or are defective. Cleaned, typed mirror of raw.return_inspections."
+    columns:
+      - name: return_inspection_id
+        description: "Surrogate primary key of the return inspection table."
+        data_tests:
+          - unique
+          - not_null

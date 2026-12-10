@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: base_sales__orders
+    description: "Base model for sales orders"
+    columns:
+      - name: order_id
+        description: "Surrogate primary key of the order."
+        tests:
+          - unique
+          - not_null
+  - name: base_sales__order_line_items
+    description: "Base model for sales order line items"
+    columns:
+      - name: order_line_item_id
+        description: "Surrogate primary key of the order line."
+        tests:
+          - unique
+          - not_null
+  - name: base_sales__order_status_history
+    description: "Base model for sales order status history"
+    columns:
+      - name: order_status_history_id
+        description: "Surrogate primary key of the status change event."
+        tests:
+          - unique
+          - not_null
+  - name: base_sales__customer_payments
+    description: "Base model for sales customer payments"
+    columns:
+      - name: customer_payment_id
+        description: "Surrogate primary key of the payment attempt."
+        tests:
+          - unique
+          - not_null

@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: base_invoicing__invoices
+    description: "Base model for invoices: One tax invoice per shipment at dispatch, or one per handover for store (counter) sales. The legal bill to the customer and the amount they owe. Cancelled invoices are kept, marked cancelled. Cleaned, typed mirror of raw.invoices."
+    columns:
+      - name: invoice_id
+        description: "Surrogate primary key of the invoice table."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: base_invoicing__invoice_line_items
+    description: "Base model for invoice line items: One row per invoice line, covering product lines plus one line for any shipping charge, each with its GST. Cleaned, typed mirror of raw.invoice_line_items."
+    columns:
+      - name: invoice_line_item_id
+        description: "Surrogate primary key of the invoice line item table."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: base_invoicing__credit_notes
+    description: "Base model for credit notes: One row per credit note, a document that reduces an invoice for a returned item, a parcel that came back undelivered, or a price reduction. Cleaned, typed mirror of raw.credit_notes."
+    columns:
+      - name: credit_note_id
+        description: "Surrogate primary key of the credit note table."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: base_invoicing__credit_note_line_items
+    description: "Base model for credit note line items: One row per credit note line, with the quantity and amount credited against an invoice line. Cleaned, typed mirror of raw.credit_note_line_items."
+    columns:
+      - name: credit_note_line_item_id
+        description: "Surrogate primary key of the credit note line item table."
+        data_tests:
+          - unique
+          - not_null

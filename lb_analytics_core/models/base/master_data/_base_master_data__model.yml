@@ -1,0 +1,134 @@
+version: 2
+
+models:
+  - name: base_master_data__companies
+    description: "Base model for companies: One row for the company itself (legal name, registered address, PAN, base currency, financial-year start month). Cleaned, typed mirror of raw.companies."
+    columns:
+      - name: company_id
+        description: "Surrogate primary key of the company table."
+        data_tests:
+          - unique
+          - not_null
+    
+  - name: base_master_data__customers
+    description: "Base model for customers: One row per customer (B2B and B2C), with segment, payment terms, credit limit and acquisition channel/campaign. Cleaned, typed mirror of raw.customers."
+    columns:
+      - name: customer_id
+        description: "Surrogate primary key of the customer table."
+        data_tests:
+          - unique
+          - not_null
+  - name: base_master_data__customer_addresses
+    description: "Base model for customer addresses: One row per address version (billing and shipping). A changed address adds a new row and soft-deletes the old one, so historical orders keep their original address. Cleaned, typed mirror of raw.customer_addresses."
+    columns:
+      - name: customer_address_id
+        description: "Surrogate primary key of the customer address table."
+        data_tests:
+          - unique
+          - not_null
+  - name: base_master_data__products
+    description: "Base model for products: One row per product (SKU), with category, brand, list price (pre-GST), MRP, weight, shelf life and returnability. Cleaned, typed mirror of raw.products."
+    columns:
+      - name: product_id
+        description: "Surrogate primary key of the product table."
+        data_tests:
+          - unique
+          - not_null
+  - name: base_master_data__product_categories
+    description: "Base model for product categories: One row per category node in a hierarchy of up to 3 levels (e.g. Fashion → Footwear → Sneakers), including the return window in days. Cleaned, typed mirror of raw.product_categories."
+    columns:
+      - name: product_category_id
+        description: "Surrogate primary key of the product category table."
+        data_tests:
+          - unique
+          - not_null
+  - name: base_master_data__product_brands
+    description: "Base model for product brands: One row per brand, with price tier (economy, mid, premium) and an own-brand flag. Cleaned, typed mirror of raw.product_brands."
+    columns:
+      - name: product_brand_id
+        description: "Surrogate primary key of the product brand table."
+        data_tests:
+          - unique
+          - not_null
+  - name: base_master_data__business_units
+    description: "Base model for business units: One row per product division (e.g. Beauty, Fashion), each with its own sales and cost accounts for divisional P&L. Cleaned, typed mirror of raw.business_units."
+    columns:
+      - name: business_unit_id
+        description: "Surrogate primary key of the business unit table."
+        data_tests:
+          - unique
+          - not_null
+  - name: base_master_data__warehouses
+    description: "Base model for warehouses: One row per stock-holding location — distribution centres (DCs) and retail stores, where each store is replenished from one DC. Cleaned, typed mirror of raw.warehouses."
+    columns:
+      - name: warehouse_id
+        description: "Surrogate primary key of the warehouse table."
+        data_tests:
+          - unique
+          - not_null
+  - name: base_master_data__states
+    description: "Base model for states: One row per Indian state or union territory, with GST state code (e.g. 29 = Karnataka) and region; drives intra- vs inter-state GST. Cleaned, typed mirror of raw.states."
+    columns:
+      - name: state_id
+        description: "Surrogate primary key of the state table."
+        data_tests:
+          - unique
+          - not_null
+  - name: base_master_data__shipping_carriers
+    description: "Base model for shipping carriers: One row per courier/transport company, with cash-on-delivery and return-pickup capability flags. Cleaned, typed mirror of raw.shipping_carriers."
+    columns:
+      - name: shipping_carrier_id
+        description: "Surrogate primary key of the shipping carrier table."
+        data_tests:
+          - unique
+          - not_null
+  - name: base_master_data__sales_channels
+    description: "Base model for sales channels: One row per channel where an order can be placed (website, mobile app, WhatsApp, phone, marketplace, retail store, field sales). Cleaned, typed mirror of raw.sales_channels."
+    columns:
+      - name: sales_channel_id
+        description: "Surrogate primary key of the sales channel table."
+        data_tests:
+          - unique
+          - not_null
+  - name: base_master_data__marketing_channels
+    description: "Base model for marketing channels: One row per customer acquisition channel (Instagram, Google Ads, organic search, email, referral, direct, etc.). Cleaned, typed mirror of raw.marketing_channels."
+    columns:
+      - name: marketing_channel_id
+        description: "Surrogate primary key of the marketing channel table."
+        data_tests:
+          - unique
+          - not_null
+  - name: base_master_data__marketing_campaigns
+    description: "Base model for marketing campaigns: One row per campaign (e.g. \"Diwali Sale\") with dates and budget; orders and marketing spend can link to it. Cleaned, typed mirror of raw.marketing_campaigns."
+    columns:
+      - name: marketing_campaign_id
+        description: "Surrogate primary key of the marketing campaign table."
+        data_tests:
+          - unique
+          - not_null
+  - name: base_master_data__employees
+    description: "Base model for employees: One row per employee, with department, manager, salary and approval limit; referenced wherever a document is created, approved or handled. Cleaned, typed mirror of raw.employees."
+    columns:
+      - name: employee_id
+        description: "Surrogate primary key of the employee table."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: base_master_data__cost_centers
+    description: "Base model for cost centers: One row per cost center (business units, warehouses, departments and others); each employee belongs to one. Cleaned, typed mirror of raw.cost_centers."
+    columns:
+      - name: cost_center_id
+        description: "Surrogate primary key of the cost center table."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: base_master_data__departments
+    description: "Base model for departments: One row per department (e.g. Sales, Marketing, Finance, HR); each employee belongs to one. Cleaned, typed mirror of raw.departments."
+    columns:
+      - name: department_id
+        description: "Surrogate primary key of the department table."
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: base_inventory__inventory_transactions
+    description: >
+      Base model for inventory transactions: one row per movement in or out (purchase received, sale shipped, return, transfer, adjustment…), with quantity and value. Rows are never changed; the inventory table always equals the total of these rows.
+    columns:
+      - name: inventory_transaction_id
+        description: "Surrogate primary key of the inventory transaction table."
+        data_tests:
+          - unique
+          - not_null

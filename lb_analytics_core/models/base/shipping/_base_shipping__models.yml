@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: base_shipping__shipments
+    description: "Base model for shipments: One row per parcel sent, i.e. one dispatch from one warehouse for one order, with carrier, tracking number, cash-on-delivery amount, freight cost and dates. One order can have several shipments. Cleaned, typed mirror of raw.shipments."
+    columns:
+      - name: shipment_id
+        description: "Surrogate primary key of the shipment table."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: base_shipping__shipment_line_items
+    description: "Base model for shipment line items: One row per shipment line, recording which order lines and quantities went into the parcel. Cleaned, typed mirror of raw.shipment_line_items."
+    columns:
+      - name: shipment_line_item_id
+        description: "Surrogate primary key of the shipment line item table."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: base_shipping__shipment_status_history
+    description: "Base model for shipment status history: One row per shipment status change recorded by the company (picking → packed → in transit → delivered or returned). Cleaned, typed mirror of raw.shipment_status_history."
+    columns:
+      - name: shipment_status_history_id
+        description: "Surrogate primary key of the shipment status history table."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: base_shipping__delivery_attempts
+    description: "Base model for delivery attempts: One row per attempt to hand over a parcel, delivered or failed, and why. Three failures send the parcel back to the warehouse (return to origin, RTO). Cleaned, typed mirror of raw.delivery_attempts."
+    columns:
+      - name: delivery_attempt_id
+        description: "Surrogate primary key of the delivery attempt table."
+        data_tests:
+          - unique
+          - not_null

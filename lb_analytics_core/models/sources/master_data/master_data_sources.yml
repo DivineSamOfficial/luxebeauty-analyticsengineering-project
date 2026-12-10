@@ -140,3 +140,23 @@ sources:
             data_tests:
               - unique
               - not_null
+      
+      - name: departments
+        description: >
+          Departments:	Departments such as Sales, Marketing, Finance, HR. Each employee belongs to one department.
+        columns:
+          - name: department_id
+            description: Surrogate primary key of the department table.
+            data_tests:
+              - unique
+              - not_null
+      
+      - name: cost_centers
+        description: >
+          Cost centers:	Business units, warehouses, departments and other cost centers. Each employee belongs to one cost center.
+        columns:
+          - name: cost_center_id
+            description: Surrogate primary key of the cost center table.
+            data_tests:
+              - unique
+              - not_null
